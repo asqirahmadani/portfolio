@@ -1,0 +1,40 @@
+.accordion-item {
+  border: 2px solid var(--border);
+  margin-bottom: 1rem;
+  background: rgba(0,0,0,0.2);
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.1rem; /* Space Mono slightly larger */
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-body);
+}
+
+.accordion-header:hover {
+  background: var(--border);
+  color: var(--primary);
+}
+
+.accordion-header.active {
+  background: var(--border);
+  color: var(--primary);
+}
+
+.accordion-content-wrapper {
+  overflow: hidden;
+}
+
+.accordion-content {
+  padding: 1.5rem;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  border-top: 2px solid var(--border);
+}
