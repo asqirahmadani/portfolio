@@ -2,13 +2,15 @@ export const projects = [
   {
     id: 1,
     title: "Inventory System API",
-    description: "REST API backend for inventory management with emphasis on security, scalability, and data accuracy.",
+    description:
+      "REST API backend for inventory management with emphasis on security, scalability, and data accuracy.",
     techStack: ["Node.js", "Express.js", "Prisma", "MySQL", "JWT", "Bcrypt"],
     github: "https://github.com/asqirahmadani/inventory-system",
     solutions: [
       {
         title: "Race Condition on Stock Updates",
-        description: "Concurrent requests caused overselling when stock was low.",
+        description:
+          "Concurrent requests caused overselling when stock was low.",
         code: `// Prisma Transaction to ensure atomicity
 const result = await prisma.$transaction(async (tx) => {
   const item = await tx.item.findUnique({ where: { id: itemId } });
@@ -22,7 +24,7 @@ const result = await prisma.$transaction(async (tx) => {
   return await tx.order.create({ data: { itemId, quantity } });
 });`,
         result: "100% data consistency, zero overselling incidents.",
-        language: "javascript"
+        language: "javascript",
       },
       {
         title: "Secure Authentication & Authorization",
@@ -39,8 +41,9 @@ const authenticateToken = (req, res, next) => {
     next();
   });
 };`,
-        result: "Scalable for thousands of users, zero security vulnerabilities.",
-        language: "javascript"
+        result:
+          "Scalable for thousands of users, zero security vulnerabilities.",
+        language: "javascript",
       },
       {
         title: "Slow Pagination Performance",
@@ -54,20 +57,30 @@ const posts = await prisma.post.findMany({
   },
 });`,
         result: "Response time reduced from 5 seconds to 200ms.",
-        language: "javascript"
-      }
-    ]
+        language: "javascript",
+      },
+    ],
   },
   {
     id: 2,
     title: "QuickBite Food Delivery Platform",
-    description: "Microservices-based food delivery system with API Gateway orchestration.",
-    techStack: ["Bun", "Elysia.js", "TypeScript", "PostgreSQL", "RabbitMQ", "Stripe"],
-    github: "https://github.com/asqirahmadani/-Quickbite-Food-Delivery-Platform-",
+    description:
+      "Microservices-based food delivery system with API Gateway orchestration.",
+    techStack: [
+      "Bun",
+      "Elysia.js",
+      "TypeScript",
+      "PostgreSQL",
+      "RabbitMQ",
+      "Stripe",
+    ],
+    github:
+      "https://github.com/asqirahmadani/-Quickbite-Food-Delivery-Platform-",
     solutions: [
       {
         title: "Multi-Service Transaction Orchestration",
-        description: "Managing transactions across Order, Payment, and Restaurant services.",
+        description:
+          "Managing transactions across Order, Payment, and Restaurant services.",
         code: `// Order Orchestrator with Saga Pattern (pseudo-code)
 async function createOrder(orderData) {
   try {
@@ -81,7 +94,7 @@ async function createOrder(orderData) {
   }
 }`,
         result: "100% data consistency, zero partial transactions.",
-        language: "typescript"
+        language: "typescript",
       },
       {
         title: "Inter-Service Reliability",
@@ -95,7 +108,7 @@ const breaker = new CircuitBreaker(requestToService, {
 
 breaker.fallback(() => ({ error: 'Service Unavailable' }));`,
         result: "System uptime increased from 95% to 99.5%.",
-        language: "javascript"
+        language: "javascript",
       },
       {
         title: "Distributed Transaction Tracing",
@@ -106,14 +119,15 @@ breaker.fallback(() => ({ error: 'Service Unavailable' }));`,
   message: 'Order created'
 });`,
         result: "Debug time reduced from 2 hours to 15 minutes.",
-        language: "json"
-      }
-    ]
+        language: "json",
+      },
+    ],
   },
   {
     id: 3,
     title: "E-Learning Platform",
-    description: "Online learning platform for headmasters, teachers, and students with multi-role permissions.",
+    description:
+      "Online learning platform for headmasters, teachers, and students with multi-role permissions.",
     techStack: ["Bun.js", "Elysia.js", "MySQL", "JWT", "EJS", "Vanilla CSS"],
     github: "https://github.com/asqirahmadani/E-Learning",
     solutions: [
@@ -129,7 +143,7 @@ breaker.fallback(() => ({ error: 'Service Unavailable' }));`,
 
 app.post('/admin/course', checkRole(['HEADMASTER']), createCourse);`,
         result: "Granular access control, zero unauthorized access.",
-        language: "javascript"
+        language: "javascript",
       },
       {
         title: "Threaded Discussion System",
@@ -143,15 +157,23 @@ const replies = await db.query(
   [comment.path + comment.id + '/%']
 );`,
         result: "Unlimited nesting with high query performance.",
-        language: "sql"
-      }
-    ]
+        language: "sql",
+      },
+    ],
   },
   {
     id: 4,
     title: "Task Management (GraphQL API)",
-    description: "Production-ready GraphQL API with real-time subscriptions, DataLoader optimization, Redis caching.",
-    techStack: ["Apollo Server 4", "GraphQL", "Node.js", "PostgreSQL", "Redis", "WebSockets"],
+    description:
+      "Production-ready GraphQL API with real-time subscriptions, DataLoader optimization, Redis caching.",
+    techStack: [
+      "Apollo Server 4",
+      "GraphQL",
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "WebSockets",
+    ],
     github: "https://github.com/asqirahmadani/Task-Management",
     solutions: [
       {
@@ -167,7 +189,7 @@ const userLoader = new DataLoader(batchUsers);
 // In Resolver
 author: (task) => userLoader.load(task.authorId)`,
         result: "90% query reduction, response time improved to 50ms.",
-        language: "javascript"
+        language: "javascript",
       },
       {
         title: "GraphQL Query Security",
@@ -188,7 +210,7 @@ const server = new ApolloServer({
   ],
 });`,
         result: "0 successful DoS attempts, 99.9% uptime.",
-        language: "javascript"
+        language: "javascript",
       },
       {
         title: "Cache Invalidation",
@@ -197,21 +219,31 @@ const server = new ApolloServer({
 await redis.del(\`tasks:\${projectId}\`);
 pubsub.publish('TASK_UPDATED', { taskUpdated: updatedTask });`,
         result: "85% cache hit rate, consistent real-time data.",
-        language: "javascript"
-      }
-    ]
+        language: "javascript",
+      },
+    ],
   },
   {
     id: 5,
     title: "URL Shortener with Real-Time Analytics Platform",
-    description: "Production-grade URL shortening service with comprehensive analytics, Redis caching for sub-10ms redirects, async job processing, and JWT authentication achieving 85%+ test coverage.",
-  techStack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Docker", "Jest"],
-  github: "https://github.com/asqirahmadani/URL-Shortener",
+    description:
+      "Production-grade URL shortening service with comprehensive analytics, Redis caching for sub-10ms redirects, async job processing, and JWT authentication achieving 85%+ test coverage.",
+    techStack: [
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "Jest",
+    ],
+    github: "https://github.com/asqirahmadani/URL-Shortener",
     solutions: [
       {
-      title: "Performance Bottleneck in High-Traffic Redirects",
-      description: "Database queries on every redirect caused 50-70ms latency and connection pool saturation under load.",
-      code: `// Redis Cache-Aside Pattern
+        title: "Performance Bottleneck in High-Traffic Redirects",
+        description:
+          "Database queries on every redirect caused 50-70ms latency and connection pool saturation under load.",
+        code: `// Redis Cache-Aside Pattern
 async getOriginalUrl(shortCode: string): Promise<string> {
   // Check cache first (~1-5ms)
   const cacheKey = \`url:lookup:\${shortCode}\`;
@@ -246,37 +278,43 @@ async redirect(@Param('shortCode') code: string, @Res() res: Response) {
   
   res.redirect(302, url); // Immediate redirect
 }`,
-      result: "7x performance improvement: 50-70ms → <10ms redirects, 80% cache hit rate, zero user-facing blocking.",
-      language: "typescript"
-    },
-    {
-      title: "Data Consistency in Distributed Analytics",
-      description: "Async processing caused eventual consistency issues with click counts and risk of data loss on worker crashes.",
-      code: `// Atomic Increment with Retry Mechanism
-async processClickEvent(event: ClickEventDto): Promise<void> {
-  // Save detailed analytics
-  await this.clickRepository.save({
-    urlId: event.urlId,
-    ipAddress: event.ipAddress,
-    deviceType: this.parseUserAgent(event.userAgent)
-  });
-  
-  // Atomic counter increment
-  await this.urlRepository.increment(
-    { id: event.urlId },
-    'clickCount',
-    1
-  );
-}
-
-// BullMQ with Exponential Backoff
-await this.clickQueue.add('record-click', event, {
-  attempts: 3,
-  backoff: {
-    type: 'exponential',
-    delay: 2000 // 2s, 4s, 8s
+        result:
+          "7x performance improvement: 50-70ms → <10ms redirects, 80% cache hit rate, zero user-facing blocking.",
+        language: "typescript",
+      },
+      {
+        title: "Data Consistency in Distributed Analytics",
+        description:
+          "Async processing caused eventual consistency issues with click counts and risk of data loss on worker crashes.",
+        code: `
+// handle all jobs from 'click' queue
+async process(job: Job<ClickEventDto, any, string>): Promise<any> {
+    switch (job.name) {
+      case 'record-click':
+        return this.handleRecordClick(job);
+      default:
+        throw new Error('Unknown job type');
+    }
   }
-});
+
+  // process click job
+  private async handleRecordClick(job: Job<ClickEventDto>): Promise<void> {
+    const { data } = job;
+
+    this.logger.debug('Processing click job ${job.id} for URL ${data.urlId}');
+
+    try {
+      await this.analyticsService.processClickEvent(data);
+      this.logger.log('Successfully processed click job ${job.id}');
+    } catch (error) {
+      this.logger.error(
+        'Failed to process click job ${job.id}: ${error.message}',
+        error.stack,
+      );
+      throw error;
+    }
+  }
+
 
 // Scheduled Reconciliation Job
 @Cron(CronExpression.EVERY_HOUR)
@@ -295,13 +333,15 @@ async syncClickCounts(): Promise<void> {
     }
   }
 }`,
-      result: "95%+ data accuracy with self-healing, zero data loss through 3-retry mechanism, sub-200ms analytics queries.",
-      language: "typescript"
-    },
-    {
-      title: "Short Code Collision Prevention",
-      description: "Random code generation caused collisions and failed URL creation, breaking bulk operations entirely.",
-      code: `// Automatic Collision Detection with Retry
+        result:
+          "95%+ data accuracy with self-healing, zero data loss through 3-retry mechanism, sub-200ms analytics queries.",
+        language: "typescript",
+      },
+      {
+        title: "Short Code Collision Prevention",
+        description:
+          "Random code generation caused collisions and failed URL creation, breaking bulk operations entirely.",
+        code: `// Automatic Collision Detection with Retry
 private async generateUniqueShortCode(): Promise<string> {
   const maxRetries = 5;
   
@@ -347,9 +387,10 @@ async bulkCreateShortUrls(dtos: CreateUrlDto[]): Promise<Url[]> {
     return results;
   });
 }`,
-      result: "99.99%+ URL creation success rate, zero user-facing errors, reliable bulk operations processing 100+ URLs.",
-      language: "typescript"
-    }
-    ]
-  }
+        result:
+          "99.99%+ URL creation success rate, zero user-facing errors, reliable bulk operations processing 100+ URLs.",
+        language: "typescript",
+      },
+    ],
+  },
 ];
