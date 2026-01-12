@@ -301,14 +301,14 @@ async process(job: Job<ClickEventDto, any, string>): Promise<any> {
   private async handleRecordClick(job: Job<ClickEventDto>): Promise<void> {
     const { data } = job;
 
-    this.logger.debug('Processing click job ${job.id} for URL ${data.urlId}');
+    this.logger.debug('Processing click job job.id for URL data.urlId');
 
     try {
       await this.analyticsService.processClickEvent(data);
-      this.logger.log('Successfully processed click job ${job.id}');
+      this.logger.log('Successfully processed click job job.id');
     } catch (error) {
       this.logger.error(
-        'Failed to process click job ${job.id}: ${error.message}',
+        'Failed to process click job job.id: error.message',
         error.stack,
       );
       throw error;
